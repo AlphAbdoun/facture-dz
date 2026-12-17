@@ -4,6 +4,8 @@ Offline invoices and quotes for Algerian freelancers and small businesses.
 
 *Devis et factures hors ligne, conformes aux mentions algériennes : NIF, NIS, RC, AI, TVA, droit de timbre et montant en lettres en français et en arabe.*
 
+**Live demo:** [alphabdoun.github.io/facture-dz](https://alphabdoun.github.io/facture-dz/?demo) (sample data, stored only in your browser)
+
 ![Documents](docs/screenshots/documents.png)
 
 Many small businesses in Algeria still write invoices by hand or in a Word template, recomputing TVA and the cash stamp duty each time and spelling out the total in words. Facture DZ does that in the browser, with no account, no server and no internet connection once loaded. Everything stays on the device.
