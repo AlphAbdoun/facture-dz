@@ -1,0 +1,11 @@
+{
+  "name": "Facture DZ",
+  "short_name": "Facture DZ",
+  "description": "Devis et factures hors ligne pour freelances et petites entreprises en Algérie.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#0f5c4d",
+  "lang": "fr",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
