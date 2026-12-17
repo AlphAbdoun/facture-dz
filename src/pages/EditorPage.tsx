@@ -265,18 +265,17 @@ export function EditorPage({ initial, isNew }: { initial: Doc; isNew: boolean })
           <h2 className="section-title">Lignes</h2>
           <div className="line-editor">
             <div className="line-row line-head">
-              <span>Désignation</span>
               <span>Qté</span>
               <span>Unité</span>
               <span>P.U. HT (DA)</span>
               <span>Remise %</span>
-              {data.company.regime === "real" && <span>TVA</span>}
+              <span>{data.company.regime === "real" ? "TVA" : ""}</span>
               <span className="num">Total HT</span>
-              <span />
             </div>
             {doc.lines.map((l, i) => (
               <div className="line-row" key={l.id}>
                 <input
+                  className="line-desc"
                   aria-label={`Désignation ligne ${i + 1}`}
                   value={l.description}
                   placeholder="Prestation ou article"
@@ -304,7 +303,7 @@ export function EditorPage({ initial, isNew }: { initial: Doc; isNew: boolean })
                   value={l.discountPct}
                   onChange={(e) => updateLine(l.id, { discountPct: Number(e.target.value) })}
                 />
-                {data.company.regime === "real" && (
+                {data.company.regime === "real" ? (
                   <select
                     aria-label="TVA"
                     value={l.vatRate}
@@ -316,6 +315,8 @@ export function EditorPage({ initial, isNew }: { initial: Doc; isNew: boolean })
                       </option>
                     ))}
                   </select>
+                ) : (
+                  <span />
                 )}
                 <span className="num mono">{formatDA(lineTotals(l).net, false)}</span>
                 <button

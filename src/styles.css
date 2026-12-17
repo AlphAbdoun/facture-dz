@@ -325,11 +325,13 @@ fieldset {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 14px;
   margin-bottom: 12px;
+  align-items: start;
 }
 
 .field {
   display: grid;
   gap: 5px;
+  align-content: start;
 }
 
 .field.wide {
@@ -570,9 +572,23 @@ table.list {
 
 .line-row {
   display: grid;
-  grid-template-columns: minmax(140px, 3fr) 64px 58px 108px 64px 72px 104px 28px;
+  grid-template-columns: 70px 70px minmax(90px, 1fr) 70px 76px minmax(96px, 1fr) 28px;
   gap: 6px;
   align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.line-row .line-desc {
+  grid-column: 1 / -1;
+}
+
+.line-head {
+  border: 0;
+  background: none;
+  padding: 0 8px;
 }
 
 .line-row input,
@@ -580,7 +596,7 @@ table.list {
   padding: 7px 8px;
 }
 
-.line-head {
+.line-head span {
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
@@ -728,7 +744,7 @@ table.list {
 
 .parties {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 24px;
   margin: 22px 0;
 }
@@ -759,7 +775,8 @@ table.list {
 .ids {
   display: grid;
   grid-template-columns: repeat(2, auto);
-  gap: 2px 16px;
+  gap: 2px 12px;
+  font-size: 11.5px;
   margin: 6px 0 0;
   justify-content: start;
 }
@@ -777,6 +794,7 @@ table.list {
 
 .ids dd {
   margin: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -952,15 +970,11 @@ table.totals {
   }
 
   .line-row {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 28px;
   }
 
   .line-head {
     display: none;
-  }
-
-  .line-row input:first-child {
-    grid-column: 1 / -1;
   }
 }
 
@@ -982,6 +996,7 @@ table.totals {
   .shell,
   .editor {
     display: block;
+    min-height: 0;
   }
 
   .content {
@@ -1000,9 +1015,18 @@ table.totals {
     box-shadow: none;
   }
 
+  html,
+  body,
+  #root {
+    height: auto;
+  }
+
   .sheet {
     width: 210mm;
-    min-height: 297mm;
+    height: 296mm;
+    min-height: 0;
+    page-break-after: avoid;
+    break-after: avoid;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
